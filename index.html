@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لعبة الأسد - Lion Runner</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="game-container">
+        <div class="header">
+            <h1>🦁 لعبة الأسد</h1>
+            <div class="score-container">
+                <div class="score">
+                    <span class="score-label">النقاط:</span>
+                    <span id="score">0</span>
+                </div>
+                <div class="high-score">
+                    <span class="score-label">أعلى نتيجة:</span>
+                    <span id="high-score">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-area" id="game-area">
+            <div class="sky">
+                <div class="cloud cloud-1"></div>
+                <div class="cloud cloud-2"></div>
+                <div class="cloud cloud-3"></div>
+            </div>
+
+            <div class="lion" id="lion">
+                <div class="lion-body">
+                    <div class="mane"></div>
+                    <div class="head">
+                        <div class="ear ear-left"></div>
+                        <div class="ear ear-right"></div>
+                        <div class="face">
+                            <div class="eye eye-left"></div>
+                            <div class="eye eye-right"></div>
+                            <div class="nose"></div>
+                            <div class="mouth"></div>
+                        </div>
+                    </div>
+                    <div class="body-main"></div>
+                    <div class="leg leg-front-left"></div>
+                    <div class="leg leg-front-right"></div>
+                    <div class="leg leg-back-left"></div>
+                    <div class="leg leg-back-right"></div>
+                    <div class="tail"></div>
+                </div>
+
+                <!-- Monkey on top of lion -->
+                <div class="monkey" id="monkey">
+                    <div class="monkey-body">
+                        <div class="monkey-head">
+                            <div class="monkey-ear monkey-ear-left"></div>
+                            <div class="monkey-ear monkey-ear-right"></div>
+                            <div class="monkey-face">
+                                <div class="monkey-eye monkey-eye-left"></div>
+                                <div class="monkey-eye monkey-eye-right"></div>
+                                <div class="monkey-snout"></div>
+                            </div>
+                        </div>
+                        <div class="monkey-torso"></div>
+                        <div class="monkey-arm monkey-arm-left"></div>
+                        <div class="monkey-arm monkey-arm-right" id="throwing-arm"></div>
+                        <div class="monkey-leg monkey-leg-left"></div>
+                        <div class="monkey-leg monkey-leg-right"></div>
+                        <div class="monkey-tail"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ground"></div>
+            <div class="obstacles" id="obstacles"></div>
+            <div class="bricks" id="bricks"></div>
+
+            <div class="game-over" id="game-over">
+                <div class="game-over-content">
+                    <h2>💀 انتهت اللعبة!</h2>
+                    <p>نتيجتك: <span id="final-score">0</span></p>
+                    <button id="restart-btn">🔄 إعادة اللعب</button>
+                </div>
+            </div>
+
+            <div class="start-screen" id="start-screen">
+                <div class="start-content">
+                    <div class="lion-icon">🦁</div>
+                    <h2>لعبة الأسد</h2>
+                    <p>اضغط <kbd>مسافة</kbd> أو <kbd>↑</kbd> للقفز</p>
+                    <p>اضغط <kbd>X</kbd> لرمي الطوب 🧱</p>
+                    <p class="mobile-hint">أو اضغط على الشاشة</p>
+                    <button id="start-btn">🎮 ابدأ اللعب</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls-hint">
+            <span>🎮 التحكم: مسافة/↑ للقفز | X لرمي الطوب 🧱</span>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,1015 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 900px;
+    padding: 20px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 15px 25px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.header h1 {
+    color: #ffd700;
+    font-size: 2rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.score-container {
+    display: flex;
+    gap: 30px;
+}
+
+.score,
+.high-score {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.3rem;
+    color: #fff;
+}
+
+.score-label {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+#score,
+#high-score {
+    font-weight: 800;
+    color: #00ff88;
+    min-width: 60px;
+    text-align: center;
+}
+
+.game-area {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    background: linear-gradient(180deg, #87CEEB 0%, #E0F4FF 70%, #c2e59c 70%, #64b3f4 100%);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+/* Sky and Clouds */
+.sky {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 70%;
+    overflow: hidden;
+}
+
+.cloud {
+    position: absolute;
+    background: #fff;
+    border-radius: 50px;
+    opacity: 0.9;
+}
+
+.cloud::before,
+.cloud::after {
+    content: '';
+    position: absolute;
+    background: inherit;
+    border-radius: 50%;
+}
+
+.cloud-1 {
+    width: 100px;
+    height: 40px;
+    top: 40px;
+    animation: moveCloud 20s linear infinite;
+}
+
+.cloud-1::before {
+    width: 50px;
+    height: 50px;
+    top: -25px;
+    left: 15px;
+}
+
+.cloud-1::after {
+    width: 35px;
+    height: 35px;
+    top: -15px;
+    left: 55px;
+}
+
+.cloud-2 {
+    width: 80px;
+    height: 30px;
+    top: 80px;
+    animation: moveCloud 25s linear infinite;
+    animation-delay: -10s;
+}
+
+.cloud-2::before {
+    width: 40px;
+    height: 40px;
+    top: -20px;
+    left: 10px;
+}
+
+.cloud-2::after {
+    width: 30px;
+    height: 30px;
+    top: -10px;
+    left: 40px;
+}
+
+.cloud-3 {
+    width: 120px;
+    height: 45px;
+    top: 20px;
+    animation: moveCloud 30s linear infinite;
+    animation-delay: -5s;
+}
+
+.cloud-3::before {
+    width: 55px;
+    height: 55px;
+    top: -30px;
+    left: 20px;
+}
+
+.cloud-3::after {
+    width: 45px;
+    height: 45px;
+    top: -20px;
+    left: 65px;
+}
+
+@keyframes moveCloud {
+    from {
+        left: 100%;
+    }
+
+    to {
+        left: -150px;
+    }
+}
+
+/* Ground */
+.ground {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: linear-gradient(180deg, #8B4513 0%, #654321 50%, #3d2817 100%);
+    border-top: 4px solid #654321;
+}
+
+.ground::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: 0;
+    right: 0;
+    height: 25px;
+    background: linear-gradient(180deg, #228B22 0%, #32CD32 100%);
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+
+/* Lion Character */
+.lion {
+    position: absolute;
+    bottom: 80px;
+    left: 80px;
+    width: 80px;
+    height: 70px;
+    z-index: 10;
+    transition: bottom 0.1s ease-out;
+    transform: scaleX(-1);
+}
+
+.lion.jumping {
+    animation: none;
+}
+
+.lion-body {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+/* Mane */
+.mane {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 45px;
+    height: 50px;
+    background: radial-gradient(ellipse, #CD853F 0%, #A0522D 70%, #8B4513 100%);
+    border-radius: 50% 45% 40% 50%;
+    z-index: 1;
+}
+
+/* Head */
+.head {
+    position: absolute;
+    top: 10px;
+    left: 8px;
+    width: 30px;
+    height: 28px;
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+    border-radius: 50% 50% 45% 45%;
+    z-index: 2;
+}
+
+.ear {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #FFA500;
+    border-radius: 50%;
+    top: -3px;
+}
+
+.ear-left {
+    left: 2px;
+}
+
+.ear-right {
+    right: 2px;
+}
+
+.face {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.eye {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: #000;
+    border-radius: 50%;
+    top: 8px;
+}
+
+.eye::after {
+    content: '';
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: #fff;
+    border-radius: 50%;
+    top: 1px;
+    left: 1px;
+}
+
+.eye-left {
+    left: 5px;
+}
+
+.eye-right {
+    right: 5px;
+}
+
+.nose {
+    position: absolute;
+    width: 8px;
+    height: 5px;
+    background: #8B4513;
+    border-radius: 50%;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.mouth {
+    position: absolute;
+    width: 12px;
+    height: 6px;
+    border: 2px solid #8B4513;
+    border-top: none;
+    border-radius: 0 0 50% 50%;
+    bottom: 3px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Body */
+.body-main {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    width: 50px;
+    height: 35px;
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+    border-radius: 60% 40% 30% 50%;
+}
+
+/* Legs */
+.leg {
+    position: absolute;
+    width: 10px;
+    height: 25px;
+    background: linear-gradient(180deg, #FFA500 0%, #FF8C00 100%);
+    border-radius: 5px 5px 3px 3px;
+    bottom: 0;
+}
+
+.leg-front-left {
+    left: 28px;
+    animation: runFront 0.2s ease-in-out infinite alternate;
+}
+
+.leg-front-right {
+    left: 40px;
+    animation: runFront 0.2s ease-in-out infinite alternate-reverse;
+}
+
+.leg-back-left {
+    left: 55px;
+    animation: runBack 0.2s ease-in-out infinite alternate-reverse;
+}
+
+.leg-back-right {
+    left: 67px;
+    animation: runBack 0.2s ease-in-out infinite alternate;
+}
+
+@keyframes runFront {
+    from {
+        transform: rotate(-15deg);
+    }
+
+    to {
+        transform: rotate(15deg);
+    }
+}
+
+@keyframes runBack {
+    from {
+        transform: rotate(10deg);
+    }
+
+    to {
+        transform: rotate(-10deg);
+    }
+}
+
+/* Tail */
+.tail {
+    position: absolute;
+    right: -5px;
+    top: 30px;
+    width: 25px;
+    height: 8px;
+    background: linear-gradient(90deg, #FFA500 0%, #CD853F 100%);
+    border-radius: 10px;
+    transform-origin: left center;
+    animation: wagTail 0.3s ease-in-out infinite alternate;
+}
+
+.tail::after {
+    content: '';
+    position: absolute;
+    right: -5px;
+    top: -2px;
+    width: 12px;
+    height: 12px;
+    background: #8B4513;
+    border-radius: 50%;
+}
+
+@keyframes wagTail {
+    from {
+        transform: rotate(-10deg);
+    }
+
+    to {
+        transform: rotate(10deg);
+    }
+}
+
+/* Monkey Character - Riding on Lion */
+.monkey {
+    position: absolute;
+    top: -35px;
+    left: 20px;
+    width: 40px;
+    height: 45px;
+    z-index: 15;
+    transform: scaleX(-1);
+}
+
+.monkey-body {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.monkey-head {
+    position: absolute;
+    top: 0;
+    left: 5px;
+    width: 22px;
+    height: 20px;
+    background: linear-gradient(135deg, #8B4513 0%, #654321 100%);
+    border-radius: 50%;
+    z-index: 2;
+}
+
+.monkey-ear {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #DEB887;
+    border-radius: 50%;
+    top: 2px;
+}
+
+.monkey-ear-left {
+    left: -3px;
+}
+
+.monkey-ear-right {
+    right: -3px;
+}
+
+.monkey-face {
+    position: absolute;
+    top: 5px;
+    left: 3px;
+    width: 16px;
+    height: 12px;
+    background: #DEB887;
+    border-radius: 50%;
+}
+
+.monkey-eye {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #000;
+    border-radius: 50%;
+    top: 2px;
+}
+
+.monkey-eye::after {
+    content: '';
+    position: absolute;
+    width: 1.5px;
+    height: 1.5px;
+    background: #fff;
+    border-radius: 50%;
+    top: 0.5px;
+    left: 0.5px;
+}
+
+.monkey-eye-left {
+    left: 2px;
+}
+
+.monkey-eye-right {
+    right: 2px;
+}
+
+.monkey-snout {
+    position: absolute;
+    bottom: 1px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 4px;
+    background: #A0522D;
+    border-radius: 50%;
+}
+
+.monkey-torso {
+    position: absolute;
+    top: 18px;
+    left: 8px;
+    width: 16px;
+    height: 20px;
+    background: linear-gradient(135deg, #8B4513 0%, #654321 100%);
+    border-radius: 50% 50% 40% 40%;
+}
+
+.monkey-arm {
+    position: absolute;
+    width: 6px;
+    height: 18px;
+    background: linear-gradient(180deg, #8B4513 0%, #654321 100%);
+    border-radius: 3px;
+    top: 20px;
+}
+
+.monkey-arm-left {
+    left: 3px;
+    transform: rotate(20deg);
+}
+
+.monkey-arm-right {
+    right: 15px;
+    transform-origin: top center;
+    animation: holdReady 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes holdReady {
+    from {
+        transform: rotate(-10deg);
+    }
+
+    to {
+        transform: rotate(10deg);
+    }
+}
+
+.monkey-arm-right.throwing {
+    animation: throwBrick 0.3s ease-out forwards;
+}
+
+@keyframes throwBrick {
+    0% {
+        transform: rotate(-30deg);
+    }
+
+    50% {
+        transform: rotate(-80deg);
+    }
+
+    100% {
+        transform: rotate(-10deg);
+    }
+}
+
+.monkey-leg {
+    position: absolute;
+    width: 6px;
+    height: 12px;
+    background: linear-gradient(180deg, #8B4513 0%, #654321 100%);
+    border-radius: 3px;
+    bottom: 8px;
+}
+
+.monkey-leg-left {
+    left: 8px;
+}
+
+.monkey-leg-right {
+    right: 18px;
+}
+
+.monkey-tail {
+    position: absolute;
+    bottom: 15px;
+    right: -8px;
+    width: 20px;
+    height: 6px;
+    background: linear-gradient(90deg, #654321 0%, #8B4513 100%);
+    border-radius: 10px;
+    transform-origin: left center;
+    animation: monkeyTailWag 0.4s ease-in-out infinite alternate;
+}
+
+.monkey-tail::after {
+    content: '';
+    position: absolute;
+    right: -3px;
+    top: -4px;
+    width: 10px;
+    height: 10px;
+    border: 4px solid #8B4513;
+    border-left: none;
+    border-bottom: none;
+    border-radius: 0 50% 0 0;
+    transform: rotate(45deg);
+}
+
+@keyframes monkeyTailWag {
+    from {
+        transform: rotate(-5deg);
+    }
+
+    to {
+        transform: rotate(10deg);
+    }
+}
+
+/* Brick Projectile */
+.brick {
+    position: absolute;
+    width: 20px;
+    height: 12px;
+    background: linear-gradient(135deg, #CD5C5C 0%, #B22222 50%, #8B0000 100%);
+    border-radius: 2px;
+    z-index: 20;
+    box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+    animation: spinBrick 0.2s linear infinite;
+}
+
+.brick::before {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.brick::after {
+    content: '';
+    position: absolute;
+    left: 9px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+@keyframes spinBrick {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Explosion effect when brick hits obstacle */
+.explosion {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    z-index: 25;
+    pointer-events: none;
+}
+
+.explosion::before {
+    content: '💥';
+    font-size: 2rem;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: explode 0.4s ease-out forwards;
+}
+
+@keyframes explode {
+    0% {
+        transform: translate(-50%, -50%) scale(0.5);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(2);
+        opacity: 0;
+    }
+}
+
+/* Obstacles */
+.obstacle {
+    position: absolute;
+    bottom: 80px;
+    z-index: 5;
+}
+
+.cactus {
+    width: 30px;
+    height: 60px;
+    background: linear-gradient(90deg, #228B22 0%, #006400 50%, #228B22 100%);
+    border-radius: 10px 10px 0 0;
+    position: relative;
+}
+
+.cactus::before {
+    content: '';
+    position: absolute;
+    width: 15px;
+    height: 25px;
+    background: inherit;
+    border-radius: 10px 10px 0 0;
+    top: 15px;
+    left: -12px;
+    transform: rotate(-20deg);
+}
+
+.cactus::after {
+    content: '';
+    position: absolute;
+    width: 15px;
+    height: 30px;
+    background: inherit;
+    border-radius: 10px 10px 0 0;
+    top: 10px;
+    right: -10px;
+    transform: rotate(15deg);
+}
+
+.rock {
+    width: 45px;
+    height: 35px;
+    background: linear-gradient(135deg, #808080 0%, #696969 50%, #505050 100%);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    position: relative;
+}
+
+.rock::before {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: linear-gradient(135deg, #909090 0%, #707070 100%);
+    border-radius: 50%;
+    top: -10px;
+    left: 10px;
+}
+
+.bird {
+    width: 40px;
+    height: 25px;
+    position: relative;
+    animation: flyBird 0.3s ease-in-out infinite;
+}
+
+.bird::before {
+    content: '';
+    position: absolute;
+    width: 25px;
+    height: 15px;
+    background: linear-gradient(135deg, #4a4a4a 0%, #2a2a2a 100%);
+    border-radius: 50% 50% 30% 30%;
+    top: 5px;
+    left: 7px;
+}
+
+.bird::after {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: #333;
+    border-radius: 50%;
+    top: 3px;
+    left: 0;
+}
+
+.bird .wing {
+    position: absolute;
+    width: 20px;
+    height: 8px;
+    background: #555;
+    border-radius: 50%;
+    top: 0;
+    left: 15px;
+    transform-origin: bottom center;
+    animation: flapWing 0.15s ease-in-out infinite;
+}
+
+@keyframes flyBird {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes flapWing {
+
+    0%,
+    100% {
+        transform: rotate(-30deg);
+    }
+
+    50% {
+        transform: rotate(30deg);
+    }
+}
+
+/* Game Over Screen */
+.game-over {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.game-over.active {
+    display: flex;
+}
+
+.game-over-content {
+    text-align: center;
+    padding: 40px 60px;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    border-radius: 20px;
+    border: 3px solid #ffd700;
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+}
+
+.game-over-content h2 {
+    color: #ff4444;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.game-over-content p {
+    color: #fff;
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+}
+
+.game-over-content #final-score {
+    color: #ffd700;
+    font-weight: 800;
+}
+
+/* Start Screen */
+.start-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.start-screen.hidden {
+    display: none;
+}
+
+.start-content {
+    text-align: center;
+    padding: 50px 70px;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    border-radius: 25px;
+    border: 3px solid #ffd700;
+    box-shadow: 0 0 50px rgba(255, 215, 0, 0.3);
+}
+
+.lion-icon {
+    font-size: 5rem;
+    margin-bottom: 20px;
+    animation: bounce 1s ease-in-out infinite;
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+.start-content h2 {
+    color: #ffd700;
+    font-size: 2.5rem;
+    margin-bottom: 25px;
+}
+
+.start-content p {
+    color: #fff;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
+
+.mobile-hint {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 1rem !important;
+}
+
+kbd {
+    background: linear-gradient(180deg, #444 0%, #333 100%);
+    padding: 5px 15px;
+    border-radius: 8px;
+    border: 2px solid #555;
+    color: #fff;
+    font-family: 'Cairo', sans-serif;
+    box-shadow: 0 3px 0 #222;
+}
+
+button {
+    background: linear-gradient(135deg, #ffd700 0%, #ffaa00 100%);
+    color: #1a1a2e;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.3rem;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 800;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(255, 215, 0, 0.6);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Controls Hint */
+.controls-hint {
+    text-align: center;
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .header h1 {
+        font-size: 1.5rem;
+    }
+
+    .score-container {
+        gap: 20px;
+    }
+
+    .score,
+    .high-score {
+        font-size: 1rem;
+    }
+
+    .game-area {
+        height: 300px;
+    }
+
+    .lion {
+        left: 50px;
+        transform: scale(0.8);
+    }
+
+    .start-content,
+    .game-over-content {
+        padding: 30px 40px;
+    }
+
+    .lion-icon {
+        font-size: 3rem;
+    }
+
+    .start-content h2,
+    .game-over-content h2 {
+        font-size: 1.8rem;
+    }
+}
+
+/* Paused state */
+.lion.paused .leg,
+.lion.paused .tail {
+    animation-play-state: paused;
+}
